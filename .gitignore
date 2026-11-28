@@ -1,0 +1,145 @@
+# Based on github/gitignore templates (Python, Global/macOS, Global/VisualStudioCode),
+# trimmed to what applies here, plus entries specific to this project.
+
+# ---------------------------------------------------------------------------
+# Project-specific
+# ---------------------------------------------------------------------------
+
+# Harness run journal (backups + logs per run, written into any target repo)
+.harness/
+
+# Eval output: keep the per-run summaries as proof, ignore raw transcripts,
+# per-task backups, jsonl and logs (all regenerable with harness/evalrun.py)
+results/*
+!results/*.summary.json
+
+# Local model weights, if any land in the tree (llama.cpp / Ollama exports)
+*.gguf
+*.safetensors
+*.bin
+
+# Machine-local symlink into ~/.claude plugin cache
+/supertool
+
+# Agent / tool state (local only)
+.remember/
+.impeccable/
+.claude/settings.local.json
+.claude/*.local.*
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------------------------------------------------------------------------
+# Python (from github/gitignore Python.gitignore)
+# ---------------------------------------------------------------------------
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[codz]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py.cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Type checkers / linters
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# Jupyter / IPython
+.ipynb_checkpoints
+profile_default/
+ipython_config.py
+
+# Environments
+.venv
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.pixi/
+__pypackages__/
+
+# ---------------------------------------------------------------------------
+# Editors (from github/gitignore Global/VisualStudioCode.gitignore)
+# ---------------------------------------------------------------------------
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+!*.code-workspace
+*.vsix
+.idea/
+*.swp
+*~
+
+# ---------------------------------------------------------------------------
+# macOS (from github/gitignore Global/macOS.gitignore)
+# ---------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon[]
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
