@@ -1,0 +1,16 @@
+{
+ "tasks": 1,
+ "solved": 0,
+ "solve_rate": 0.0,
+ "touched_tests": 0,
+ "median_wall_s": 900.0,
+ "total_wall_min": 15.0,
+ "total_prompt_tokens": 120324,
+ "total_output_tokens": 3633,
+ "peak_wired_gb": 14.06,
+ "max_swap_growth_gb": 7.0,
+ "label": "oc-smoke-qwen3-5-9b",
+ "harness": "opencode",
+ "model": "ollama/qwen3.5:9b",
+ "ctx": 32768
+}
