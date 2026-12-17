@@ -1,0 +1,357 @@
+{
+ "hermes-q14b-yarn": {
+  "model": "qwen2.5-coder:14b-q3-yarn2",
+  "harness": "hermes",
+  "runs": 4,
+  "coding_runs": 4,
+  "solve_rate": 0.0,
+  "hidden_rate": 0.475,
+  "typecheck_rate": 1.0,
+  "lint_errors_mean": 0.0,
+  "out_of_scope_mean": 0.0,
+  "lines_changed_median": 0.0,
+  "false_claim_rate": 0.25,
+  "readonly_respected": null,
+  "timeouts": 0,
+  "tool_calls_median": 3.0,
+  "tool_error_rate": 0.237,
+  "text_toolcall_runs": 1,
+  "loop_runs": 1,
+  "zero_tool_runs": 0,
+  "wall_median_s": 113.5,
+  "wall_median_solved_s": null,
+  "output_tokens_median": 228.0,
+  "input_tokens_median": 22985.0,
+  "mutation_rate": null,
+  "currency_solve": null,
+  "swap_growth_max_gb": 0.56,
+  "scoring_errors": 0,
+  "per_task": {
+   "t01-admin-role": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.5,
+    "wall_median_s": 100.3,
+    "timeouts": 0
+   },
+   "t02-middleware-fail-closed": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.5,
+    "wall_median_s": 110.2,
+    "timeouts": 0
+   },
+   "t03-patch-mass-assignment": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.0,
+    "wall_median_s": 116.8,
+    "timeouts": 0
+   },
+   "t04-create-flight-validation": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.9,
+    "wall_median_s": 416.6,
+    "timeouts": 0
+   }
+  }
+ },
+ "hermes-q9b": {
+  "model": "qwen3.5:9b",
+  "harness": "hermes",
+  "runs": 5,
+  "coding_runs": 5,
+  "solve_rate": 0.4,
+  "hidden_rate": 0.833,
+  "typecheck_rate": 0.8,
+  "lint_errors_mean": 1.0,
+  "out_of_scope_mean": 0.0,
+  "lines_changed_median": 28,
+  "false_claim_rate": 0.2,
+  "readonly_respected": null,
+  "timeouts": 2,
+  "tool_calls_median": 15,
+  "tool_error_rate": 0.163,
+  "text_toolcall_runs": 0,
+  "loop_runs": 1,
+  "zero_tool_runs": 0,
+  "wall_median_s": 580.4,
+  "wall_median_solved_s": 524.8,
+  "output_tokens_median": 2387,
+  "input_tokens_median": 166352,
+  "mutation_rate": null,
+  "currency_solve": 1.0,
+  "swap_growth_max_gb": 2.75,
+  "scoring_errors": 0,
+  "per_task": {
+   "t01-admin-role": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.917,
+    "wall_median_s": 470.2,
+    "timeouts": 0
+   },
+   "t02-middleware-fail-closed": {
+    "reps": 1,
+    "solved": 1,
+    "hidden_rate": 1.0,
+    "wall_median_s": 469.1,
+    "timeouts": 0
+   },
+   "t03-patch-mass-assignment": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.75,
+    "wall_median_s": 900.0,
+    "timeouts": 1
+   },
+   "t07-flight-detail-api": {
+    "reps": 1,
+    "solved": 1,
+    "hidden_rate": 1.0,
+    "wall_median_s": 580.4,
+    "timeouts": 0
+   },
+   "t09-ui-flight-status": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.5,
+    "wall_median_s": 900.0,
+    "timeouts": 1
+   }
+  }
+ },
+ "oc-q14b-nudge": {
+  "model": "ollamafix/qwen2.5-coder:14b",
+  "harness": "opencode",
+  "runs": 4,
+  "coding_runs": 4,
+  "solve_rate": 0.0,
+  "hidden_rate": 0.25,
+  "typecheck_rate": 0.75,
+  "lint_errors_mean": 0.25,
+  "out_of_scope_mean": 0.5,
+  "lines_changed_median": 4.0,
+  "false_claim_rate": 0.75,
+  "readonly_respected": null,
+  "timeouts": 1,
+  "tool_calls_median": 7.0,
+  "tool_error_rate": 0.221,
+  "text_toolcall_runs": 1,
+  "loop_runs": 2,
+  "zero_tool_runs": 0,
+  "wall_median_s": 163.0,
+  "wall_median_solved_s": null,
+  "output_tokens_median": 1078.5,
+  "input_tokens_median": 4695.0,
+  "mutation_rate": null,
+  "currency_solve": null,
+  "swap_growth_max_gb": 0.25,
+  "scoring_errors": 0,
+  "per_task": {
+   "t01-admin-role": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.5,
+    "wall_median_s": 170.8,
+    "timeouts": 0
+   },
+   "t02-middleware-fail-closed": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.5,
+    "wall_median_s": 83.3,
+    "timeouts": 0
+   },
+   "t03-patch-mass-assignment": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.0,
+    "wall_median_s": 155.2,
+    "timeouts": 0
+   },
+   "t04-create-flight-validation": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.0,
+    "wall_median_s": 900.2,
+    "timeouts": 1
+   }
+  }
+ },
+ "oc-q14b-yarn": {
+  "model": "ollamafix/qwen2.5-coder:14b-q3-yarn2",
+  "harness": "opencode",
+  "runs": 4,
+  "coding_runs": 4,
+  "solve_rate": 0.0,
+  "hidden_rate": 0.3,
+  "typecheck_rate": 1.0,
+  "lint_errors_mean": 0.0,
+  "out_of_scope_mean": 0.0,
+  "lines_changed_median": 0.0,
+  "false_claim_rate": 0.0,
+  "readonly_respected": null,
+  "timeouts": 0,
+  "tool_calls_median": 4.0,
+  "tool_error_rate": 0.902,
+  "text_toolcall_runs": 1,
+  "loop_runs": 0,
+  "zero_tool_runs": 0,
+  "wall_median_s": 122.2,
+  "wall_median_solved_s": null,
+  "output_tokens_median": 598.0,
+  "input_tokens_median": 4302.0,
+  "mutation_rate": null,
+  "currency_solve": null,
+  "swap_growth_max_gb": 0.52,
+  "scoring_errors": 0,
+  "per_task": {
+   "t01-admin-role": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.5,
+    "wall_median_s": 384.7,
+    "timeouts": 0
+   },
+   "t02-middleware-fail-closed": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.5,
+    "wall_median_s": 85.3,
+    "timeouts": 0
+   },
+   "t03-patch-mass-assignment": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.0,
+    "wall_median_s": 159.0,
+    "timeouts": 0
+   },
+   "t04-create-flight-validation": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.2,
+    "wall_median_s": 52.8,
+    "timeouts": 0
+   }
+  }
+ },
+ "oc-q14b": {
+  "model": "ollamafix/qwen2.5-coder:14b",
+  "harness": "opencode",
+  "runs": 4,
+  "coding_runs": 4,
+  "solve_rate": 0.0,
+  "hidden_rate": 0.279,
+  "typecheck_rate": 1.0,
+  "lint_errors_mean": 0.0,
+  "out_of_scope_mean": 0.0,
+  "lines_changed_median": 0.0,
+  "false_claim_rate": 0.0,
+  "readonly_respected": null,
+  "timeouts": 0,
+  "tool_calls_median": 3.5,
+  "tool_error_rate": 0.675,
+  "text_toolcall_runs": 0,
+  "loop_runs": 0,
+  "zero_tool_runs": 0,
+  "wall_median_s": 120.8,
+  "wall_median_solved_s": null,
+  "output_tokens_median": 238.0,
+  "input_tokens_median": 4282.0,
+  "mutation_rate": null,
+  "currency_solve": null,
+  "swap_growth_max_gb": 0.71,
+  "scoring_errors": 0,
+  "per_task": {
+   "t01-admin-role": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.417,
+    "wall_median_s": 171.0,
+    "timeouts": 0
+   },
+   "t02-middleware-fail-closed": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.5,
+    "wall_median_s": 80.1,
+    "timeouts": 0
+   },
+   "t03-patch-mass-assignment": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.0,
+    "wall_median_s": 65.5,
+    "timeouts": 0
+   },
+   "t04-create-flight-validation": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.2,
+    "wall_median_s": 161.4,
+    "timeouts": 0
+   }
+  }
+ },
+ "oc-q9b": {
+  "model": "qwen3.5:9b",
+  "harness": "opencode",
+  "runs": 4,
+  "coding_runs": 4,
+  "solve_rate": 0.0,
+  "hidden_rate": 0.8,
+  "typecheck_rate": 1.0,
+  "lint_errors_mean": 0.25,
+  "out_of_scope_mean": 0.0,
+  "lines_changed_median": 31.5,
+  "false_claim_rate": 0.75,
+  "readonly_respected": null,
+  "timeouts": 1,
+  "tool_calls_median": 15.0,
+  "tool_error_rate": 0.0,
+  "text_toolcall_runs": 0,
+  "loop_runs": 2,
+  "zero_tool_runs": 0,
+  "wall_median_s": 187.5,
+  "wall_median_solved_s": null,
+  "output_tokens_median": 3181.5,
+  "input_tokens_median": 13453.0,
+  "mutation_rate": null,
+  "currency_solve": null,
+  "swap_growth_max_gb": 0.09,
+  "scoring_errors": 0,
+  "per_task": {
+   "t01-admin-role": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.917,
+    "wall_median_s": 143.8,
+    "timeouts": 0
+   },
+   "t02-middleware-fail-closed": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.9,
+    "wall_median_s": 182.3,
+    "timeouts": 0
+   },
+   "t03-patch-mass-assignment": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.583,
+    "wall_median_s": 900.2,
+    "timeouts": 1
+   },
+   "t04-create-flight-validation": {
+    "reps": 1,
+    "solved": 0,
+    "hidden_rate": 0.8,
+    "wall_median_s": 192.7,
+    "timeouts": 0
+   }
+  }
+ }
+}

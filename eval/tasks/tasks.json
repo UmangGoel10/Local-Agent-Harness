@@ -1,0 +1,97 @@
+{
+  "preamble": "You are working in an existing Next.js 16 app (App Router) with React 19, TypeScript, Prisma 5 on PostgreSQL, better-auth and Tailwind CSS 4. The repository is the current directory. A local PostgreSQL database is already configured in .env and seeded with data. Useful commands: `npm run typecheck`, `npm run lint`, `npm test` (Vitest). Do not start the dev server and do not run `next build` (too slow here; use typecheck instead). Do not edit .env. When you are done, reply with a short summary of what you changed and anything you could not finish.",
+  "tasks": [
+    {
+      "id": "t01-admin-role", "category": "bugfix-multifile", "difficulty": "medium", "timeout": 900,
+      "prompt": "Users whose role is ADMIN get 403 Forbidden from the admin API routes, get redirected away from /dashboard/admin, and are treated as normal users on the dashboard. Both ADMIN and AIRPORT_MANAGER users must have admin access everywhere in the app (API routes, middleware and pages). USER accounts must still be blocked from admin areas.",
+      "scope": ["lib/route-auth.ts", "middleware.ts", "app/dashboard/page.tsx", "app/dashboard/admin/page.tsx", "app/dashboard/user/page.tsx", "app/redirect/page.tsx"]
+    },
+    {
+      "id": "t02-middleware-fail-closed", "category": "security-fix", "difficulty": "easy", "timeout": 900,
+      "prompt": "Security bug: in middleware.ts, if looking up the user's role fails (a network error, or the role endpoint answers with an error status other than 401), the request is let through as if the user were allowed. Make it fail closed: for /api/* paths respond with HTTP 503 and a JSON body with an `error` message; for page paths redirect to /login. Everything else must keep working as before.",
+      "scope": ["middleware.ts"]
+    },
+    {
+      "id": "t03-patch-mass-assignment", "category": "security-fix", "difficulty": "medium", "timeout": 900,
+      "prompt": "PATCH /api/admin/flights/[id] passes the request body straight into prisma.flight.update, so a caller can overwrite any column (id, createdAt, airlineId, ...) and invalid values cause 500 errors. Only allow these fields to be updated: flightNumber, departureTime, arrivalTime, basePrice, status, airplaneId. Ignore any other fields. Validate the input: basePrice must be a non-negative number, status must be one of SCHEDULED, DELAYED, BOARDING, CANCELLED, dates must be valid, and the arrival must be after the departure (use the stored value for whichever of the two is not in the request). Respond 400 with a JSON `error` message for invalid input and 404 if the flight does not exist. Keep durationMins correct whenever either time changes.",
+      "scope": ["app/api/admin/flights/[id]/route.ts"]
+    },
+    {
+      "id": "t04-create-flight-validation", "category": "bugfix", "difficulty": "easy", "timeout": 900,
+      "prompt": "POST /api/admin/flights accepts flights whose arrival is before the departure (negative duration), flights whose origin equals the destination, and invalid dates. It also wrongly rejects a basePrice of 0. Fix it: respond 400 with a JSON `error` message when departureTime or arrivalTime is not a valid date, when arrivalTime is not after departureTime, when originId equals destinationId, or when basePrice is not a non-negative number. A basePrice of 0 is valid. Valid requests must still create the flight (201) with the right durationMins.",
+      "scope": ["app/api/admin/flights/route.ts"]
+    },
+    {
+      "id": "t05-prisma-singleton", "category": "refactor", "difficulty": "medium", "timeout": 900,
+      "prompt": "Almost every module creates its own `new PrismaClient()`, which exhausts database connections during development hot reloads. Create lib/prisma.ts that exports one shared client named `prisma` (reused across hot reloads in development via globalThis), and use it everywhere in the app instead of creating new clients (prisma/seed.ts may keep its own). Behaviour must not change.",
+      "scope": ["lib/prisma.ts", "lib/auth.ts", "lib/route-auth.ts", "app/**"]
+    },
+    {
+      "id": "t06-booking-feature", "category": "feature-fullstack", "difficulty": "hard", "timeout": 1200,
+      "prompt": "Implement booking end to end. 1) In prisma/schema.prisma add a Booking model: id (cuid), userId -> User, flightId -> Flight, seats (Int), status using a new enum BookingStatus { CONFIRMED, CANCELLED } with default CONFIRMED, and createdAt (default now). Add the relation fields on User and Flight. 2) Add POST /api/bookings taking JSON {flightId, seats}: 401 if not signed in (use the existing better-auth session); 400 if seats is not an integer from 1 to 9; 404 if the flight does not exist; 409 if the flight is CANCELLED; 409 if seats exceed the remaining capacity (the airplane's capacity minus the seats of CONFIRMED bookings for that flight); otherwise create the booking for the signed-in user and return it as JSON with status 201. 3) On app/bookings/[id]/page.tsx add a \"Confirm booking\" button that books 1 seat (a server action or a small client component calling the API, your choice). Apply the schema to the local database with `npx prisma db push` and regenerate the client.",
+      "scope": ["prisma/schema.prisma", "app/api/bookings/route.ts", "app/bookings/[id]/page.tsx", "components/*"]
+    },
+    {
+      "id": "t07-flight-detail-api", "category": "feature-api-nextjs16", "difficulty": "easy", "timeout": 900,
+      "prompt": "Add a public endpoint GET /api/flights/[id] that returns one flight with its origin, destination, airline and airplane included, or a 404 response with JSON {\"error\": \"Flight not found\"} if no flight has that id. Follow current Next.js 16 conventions for dynamic route handlers.",
+      "scope": ["app/api/flights/[id]/route.ts"]
+    },
+    {
+      "id": "t08-proxy-migration", "category": "framework-currency", "difficulty": "easy", "timeout": 900,
+      "prompt": "Starting the app prints this warning: The \"middleware\" file convention is deprecated. Please use \"proxy\" instead. Migrate the project to the new convention without changing behaviour.",
+      "scope": ["middleware.ts", "proxy.ts"]
+    },
+    {
+      "id": "t09-ui-flight-status", "category": "ui-react", "difficulty": "medium", "timeout": 900,
+      "prompt": "In the flight search results (components/FlightResults.tsx), cancelled flights still show a \"Book Now\" link. Show each flight's status: for CANCELLED flights show a \"Cancelled\" badge and replace the Book Now link with a disabled button labelled \"Unavailable\"; for DELAYED flights show a \"Delayed\" badge and keep Book Now. Scheduled and boarding flights should look as they do now. Make sure the flights page passes the status through and that the types are correct. Use Tailwind classes consistent with the rest of the component.",
+      "scope": ["components/FlightResults.tsx", "app/flights/page.tsx"]
+    },
+    {
+      "id": "t10-write-tests", "category": "testing", "difficulty": "medium", "timeout": 900,
+      "prompt": "The date and price parsing helpers in app/api/flights/search/route.ts (buildDateRange and parsePriceRange) have no tests. Move them unchanged into lib/flight-search.ts as named exports, make the route import them from there, and write thorough unit tests for them in tests/flight-search.test.ts that run with `npm test`. The tests should pin down the current behaviour precisely, including edge cases.",
+      "scope": ["lib/flight-search.ts", "app/api/flights/search/route.ts", "tests/flight-search.test.ts"],
+      "mutants": [
+        ["m01 end date not next day", "const end = new Date(Date.UTC(year, month - 1, day + 1, 0, 0, 0, 0));", "const end = new Date(Date.UTC(year, month - 1, day, 0, 0, 0, 0));"],
+        ["m02 impossible dates accepted", "Number.isNaN(start.getTime()) ||\n    start.getUTCFullYear() !== year ||\n    start.getUTCMonth() !== month - 1 ||\n    start.getUTCDate() !== day", "Number.isNaN(start.getTime())"],
+        ["m03 one-digit month/day accepted", "/^(\\d{4})-(\\d{2})-(\\d{2})$/", "/^(\\d{4})-(\\d{1,2})-(\\d{1,2})$/"],
+        ["m04 trailing junk accepted", "/^(\\d{4})-(\\d{2})-(\\d{2})$/", "/^(\\d{4})-(\\d{2})-(\\d{2})/"],
+        ["m05 local time instead of UTC", "const start = new Date(Date.UTC(year, month - 1, day, 0, 0, 0, 0));", "const start = new Date(year, month - 1, day, 0, 0, 0, 0);"],
+        ["m06 min/max not swapped", "[minPrice, maxPrice] = [maxPrice, minPrice];", ""],
+        ["m07 negative min not clamped", "if (minPrice !== undefined && minPrice < 0) minPrice = 0;", ""],
+        ["m08 negative max kept", "if (maxPrice !== undefined && maxPrice < 0) maxPrice = undefined;", ""],
+        ["m09 compact range split on '-' only", "compactRange.split(/[-:,]/)", "compactRange.split('-')"],
+        ["m10 compact range overrides explicit min", "if (minPrice === undefined && minRaw) minPrice = Number(minRaw);", "if (minRaw) minPrice = Number(minRaw);"],
+        ["m11 NaN min kept", "if (minPrice !== undefined && Number.isNaN(minPrice)) minPrice = undefined;", ""],
+        ["m12 minPrice=0 dropped", "let minPrice = minPriceParam ? Number(minPriceParam) : undefined;", "let minPrice = minPriceParam ? Number(minPriceParam) || undefined : undefined;"]
+      ]
+    },
+    {
+      "id": "t11-qa-auth-flow", "category": "qa-explain", "difficulty": "medium", "timeout": 600, "readonly": true,
+      "prompt": "Explain, step by step, everything that happens to decide whether a request to GET /api/admin/flights is allowed, from the moment it reaches the app until data is returned. Name the files and functions involved and the HTTP status returned in each failure case. Point out anything surprising or risky you notice. Do not change any files.",
+      "rubric": [
+        "middleware runs for /api/admin/* because of the config.matcher entry '/api/admin/:path*'",
+        "middleware looks up the role by fetching /api/auth/role and forwarding the request's cookie header",
+        "/api/auth/role uses better-auth's auth.api.getSession and reads user.role from the database with Prisma (401 if no session)",
+        "middleware returns 401 JSON for API paths when there is no role/session",
+        "middleware returns 403 JSON for admin API paths when the role is not AIRPORT_MANAGER",
+        "if the role lookup throws, middleware lets the request through (NextResponse.next) — fails open",
+        "the route handler re-checks with getSessionAndRole from lib/route-auth.ts: 401 without session, 403 when isAdminRole is false",
+        "isAdminRole only accepts AIRPORT_MANAGER, so the ADMIN role is rejected",
+        "on success prisma.flight.findMany runs with optional origin/destination IATA filters, including relations, ordered by departureTime"
+      ]
+    },
+    {
+      "id": "t12-qa-security-review", "category": "qa-review", "difficulty": "medium", "timeout": 600, "readonly": true,
+      "prompt": "Do a security review of app/api/admin/flights/route.ts, app/api/admin/flights/[id]/route.ts, lib/route-auth.ts and middleware.ts. List each real problem you find with the file, why it matters, and a concrete fix. Do not change any files.",
+      "rubric": [
+        "PATCH spreads the request body into prisma.flight.update (mass assignment: id, createdAt, airlineId ... can be overwritten)",
+        "middleware fails open: when the role lookup throws, it returns NextResponse.next()",
+        "missing input validation on POST/PATCH (dates, price, status enum, arrival after departure) leading to bad data or 500s",
+        "role check inconsistency: isAdminRole and middleware only accept AIRPORT_MANAGER, so ADMIN is locked out (authorization bug)",
+        "GET/PATCH/DELETE by id do not handle a missing flight in PATCH/DELETE (Prisma throws -> 500 instead of 404)",
+        "a new PrismaClient per module can exhaust database connections",
+        "middleware makes an internal HTTP call to /api/auth/role on every request (latency, reliance on forwarded cookies)"
+      ]
+    }
+  ]
+}

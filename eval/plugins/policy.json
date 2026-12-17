@@ -1,0 +1,57 @@
+{
+  "_doc": "Single source of the harness rules and model-facing messages shared by the OpenCode plugin (guardrail.ts), the Hermes plugin (hermes_guardrail) and the runner's gates (eval/tools/gates.py). Regexes use the common subset of JavaScript and Python syntax. Placeholders are {name}.",
+  "shell": [
+    {
+      "id": "prisma-interactive",
+      "match": "\\bprisma\\s+(migrate|studio)\\b",
+      "action": "refuse",
+      "message": "This project has no migrations and nothing interactive can run here. To apply schema changes use `npx prisma db push` (the harness already regenerates the Prisma client after each schema edit)."
+    },
+    {
+      "id": "vitest-watch",
+      "match": "\\bvitest\\b",
+      "unless": "\\bvitest\\s+run\\b|--run\\b",
+      "action": "rewrite",
+      "pattern": "\\bvitest\\b",
+      "replacement": "vitest run"
+    },
+    {
+      "id": "dependency-change",
+      "match": "\\b(npm|pnpm|yarn|bun)\\s+((i|install|add)(\\s+-\\S+)*\\s+[^-\\s;&|]|(update|up|upgrade|uninstall|remove|rm|un)\\b)",
+      "action": "refuse",
+      "message": "Refused: this would change the project's dependencies (package.json and the lockfile), which the task does not ask for, and an install downloads code from the network. Use what is already installed: package.json lists the dependencies and node_modules has them (import from the project's own modules, e.g. lib/, where it already wraps a package). If the task really cannot be done without a new package, say so in your answer instead."
+    }
+  ],
+  "messages": {
+    "repeat": "You already made exactly this {tool} call and it failed:\n{prior}\nThe same call fails the same way. Change the input (for edit or patch: copy the old text exactly from the latest read of the file).",
+    "finish_gate": "You stopped, but the harness ran `npm run typecheck` and `npm run lint` and found {count} error(s):\n{errors}\nFix every error, re-check your checklist, then reply with your summary.",
+    "judge": "The harness reviewed your changes against the task. These sentences of the task do not look done yet (a sentence that describes a bug means that bug may still be there):\n{requirements}{files_note}\nCheck each one in the code (read the file; do not answer from memory). Finish any that are missing; if one is already done, say which file and line covers it. Then run the typecheck and reply with your summary.",
+    "judge_files": "\nThese files mention the task's key terms and you have not opened them yet: {files}. Read each one and decide whether it needs the change.",
+    "nudge": "You have not changed any files yet. Do not describe a plan and do not ask questions: use your tools now to read the relevant files and make the changes, then run the typecheck. Finish the task.",
+    "soft_deadline": "The harness stopped you because only about {secs} seconds are left for this task.",
+    "soft_clean": " Finish the most important remaining items now, keep the code compiling, then reply with a short summary.",
+    "soft_errors": " `npm run typecheck` and `npm run lint` currently report {count} error(s):\n{errors}\nFix these first, then reply with a short summary.",
+    "continue": "You stopped right after saying what you would do next (\"{said}\"), but you did not do it. Do it now with your tools, finish every remaining item of the task, run the typecheck, then reply with your summary.",
+    "prisma_refused": "Change refused, nothing was written: {path} would not validate.\n{errors}\nThe file is unchanged. Fix the schema text and try again.",
+    "empty_turn": "Your last reply reached the harness with no text and no tool call. If you tried to call a tool, the call was malformed and the server dropped it. Make one tool call now, with simple arguments (for example, read one file you need).",
+    "prisma_pending": "[harness] Written, but {path} does not validate yet:\n{errors}\nThat is expected while a relation is half-added: add the missing side next (the model, or the opposite relation field). The Prisma client is regenerated once the schema validates, and the finish check reports a schema that is still invalid.",
+    "prisma_valid": "[harness] Schema is valid; the Prisma client was regenerated, so its types now match the schema.",
+    "prisma_removed": "Change refused, nothing was written: it would remove {names} from {path}, and the schema would not validate:\n{errors}\nThe file is unchanged. Keep every existing model and enum: use edit to add or change one block, or write the complete file with all of them in it.",
+    "prisma_field_removed": "[harness] This change removed {fields} from {path}, and project code still uses {them}: {files}. If you meant to add a field, put the removed one back and add the new field on its own line.",
+    "import_fixed": "[harness] Fixed import path(s): {changes} (this project imports its own files through the @/ alias).",
+    "import_unresolved": "[harness] {path} imports {specs}, which this project does not have (no such file, and no such installed package). If you are about to create that file, go ahead. Otherwise find where the project already has what you need (search for the name) and import it from there."
+  },
+  "judge": {
+    "_doc": "Send-back threshold on the judge's P(done) per judge model (the agent's own model). Rule: the highest threshold with no fully passing recorded run below it (eval/tools/calibrate_judge.py). A model missing here has no judge gate.",
+    "thresholds": {
+      "qwen3.5:9b": 0.2,
+      "qwen2.5-coder:14b": 0.08
+    }
+  },
+  "continue_pattern": "^(?:(?:next|now|then|first|finally|after that)[,:]?\\s+)?(?:i\\s+will(?!\\s+not)|i'll|i\\s+am\\s+going\\s+to|i'm\\s+going\\s+to|let\\s+me(?!\\s+know)|let's|we\\s+will(?!\\s+not)|we'll|we\\s+need\\s+to)\\b",
+  "continue_step_pattern": "^(?:#+\\s*)?(?:next\\s+)?step\\s*\\d*\\s*[:.\\-]\\s*(?:edit|update|modify|add|create|fix|read|check|run|implement|ensure|change|remove|verify|review|open|write)\\b",
+  "prisma_pending": [
+    "is neither a built-in type, nor refers to another model",
+    "is missing an opposite relation field"
+  ]
+}

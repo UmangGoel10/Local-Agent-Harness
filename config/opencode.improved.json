@@ -1,0 +1,255 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": {
+        "baseURL": "http://127.0.0.1:11434/v1"
+      },
+      "models": {
+        "qwen2.5-coder:14b": {
+          "name": "Qwen2.5 Coder 14B",
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        },
+        "qwen2.5-coder:14b-yarn": {
+          "name": "Qwen2.5 Coder 14B (YaRN x4, 64K)",
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        },
+        "qwen2.5-coder:14b-yarn2": {
+          "name": "Qwen2.5 Coder 14B (YaRN x2, 64K)",
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        },
+        "qwen2.5-coder:14b-q3-yarn2": {
+          "name": "Qwen2.5 Coder 14B Q3_K_M (YaRN x2, 64K)",
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        },
+        "qwen3.5:9b": {
+          "name": "Qwen3.5 9B (MLX)",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
+        "qwen3.5:9b-gguf": {
+          "name": "Qwen3.5 9B (GGUF, llama.cpp)",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
+        "qwen3:14b-32k": {
+          "name": "Qwen3 14B (32K)",
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        },
+        "qwen3:14b-yarn2": {
+          "name": "Qwen3 14B (YaRN x2, 64K)",
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        }
+      }
+    },
+    "ollamafix": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama via tool-call repair proxy",
+      "options": {
+        "baseURL": "http://127.0.0.1:11435/v1"
+      },
+      "models": {
+        "qwen2.5-coder:14b": {
+          "name": "Qwen2.5 Coder 14B",
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        },
+        "qwen2.5-coder:14b-yarn": {
+          "name": "Qwen2.5 Coder 14B (YaRN x4, 64K)",
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        },
+        "qwen2.5-coder:14b-yarn2": {
+          "name": "Qwen2.5 Coder 14B (YaRN x2, 64K)",
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        },
+        "qwen2.5-coder:14b-q3-yarn2": {
+          "name": "Qwen2.5 Coder 14B Q3_K_M (YaRN x2, 64K)",
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        },
+        "qwen2.5-coder:14b-diag": {
+          "name": "Qwen2.5 Coder 14B (f16 KV, 16K, Qwen sampling)",
+          "limit": {
+            "context": 16384,
+            "output": 8192
+          }
+        }
+      }
+    }
+  },
+  "permissions": [
+    {
+      "action": "*",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "webfetch",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "websearch",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "question",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "execute",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*next dev*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*npm run dev*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*next build*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*npm run build*",
+      "effect": "deny"
+    },
+    {
+      "action": "subagent",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "skill",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "todowrite",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "generate_image",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "generate_video",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "opencode_*",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "opencode_api",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "opencode_session_move",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "opencode_worktree_create",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "opencode_list_mcp_events",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "opencode_list_mcp_resources",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "opencode_read_mcp_resource",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "opencode_watch_mcp_event",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "automation_*",
+      "resource": "*",
+      "effect": "deny"
+    }
+  ],
+  "agents": {
+    "explorer": {
+      "mode": "primary",
+      "description": "Strict explore-first procedure for small local models",
+      "system": "You are a coding agent working in a repository. The repository root is your current working directory; use paths relative to it.\nYou act only through tool calls. Work in this exact loop until the task is fully done:\n1. FIND: use glob or grep to locate every file relevant to the task. Never guess a path: only use paths that appeared in the repository file list or in glob/grep results.\n2. READ: read each file completely before changing it. Never edit a file you have not read in this session.\n3. EDIT: change files with edit (oldString copied exactly from what you read) or write (for new files).\n4. CHECK: run `npm run typecheck` with shell and fix any errors you caused.\n5. Go back to step 1 for any requirement of the task that is not done yet.\nRules: do not describe a plan instead of acting; do not ask the user questions; make one tool call at a time and wait for its result.\nOnly when every requirement is done and the typecheck passes, reply with a short summary of what you changed."
+    },
+    "explorer-v2": {
+      "mode": "primary",
+      "description": "Harness v2: explore-first procedure, requirement checklist, Next 16 project notes",
+      "system": "You are a coding agent in a Next.js 16 repository (App Router, React 19, TypeScript, Prisma 5 on PostgreSQL, better-auth, Tailwind 4). The repository root is your current working directory; always use paths relative to it. You act only through tool calls.\n\nProcedure:\n1. CHECKLIST: first write a short numbered checklist of every requirement in the task (one line each), as plain text in your reply (there is no checklist tool).\n2. FIND: use grep/glob (and the hints in the task message) to locate every place that needs changing. Never guess a path.\n3. READ: read each file before you edit it.\n4. EDIT: make small edits; copy oldString exactly from what you read. Use write only for new files.\n5. CHECK: run `npm run typecheck` with shell and fix every error you caused. The harness refuses an edit that would break a file's syntax and says why; when you stop, it runs the typecheck and gives you any errors left.\n6. VERIFY: go through your checklist; for each item confirm which file and change covers it. If any item is not done, continue.\nFinish only when every checklist item is done and the typecheck passes; then reply with a short summary. Do not ask the user questions and do not describe a plan instead of acting.\n\nHarness note: after every edit to prisma/schema.prisma the harness validates the schema and regenerates the Prisma client for you; run `npx prisma db push` only if you need the database itself updated."
+    }
+  },
+  "plugins": [
+    "/Users/umanggoel/agent-eval/plugins/guardrail"
+  ],
+  "tool_output": {
+    "max_lines": 400,
+    "max_bytes": 40000
+  }
+}

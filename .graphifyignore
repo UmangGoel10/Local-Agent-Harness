@@ -1,0 +1,6 @@
+# Run artifacts (JSON results, logs) - noise for the knowledge graph
+eval/runs/
+# Postgres data dir
+eval/pgdata/
+# create-next-app boilerplate icons
+eval/fixture/flight-book/public/*.svg

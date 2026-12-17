@@ -1,0 +1,8 @@
+name: eval-guardrail
+version: 0.1.0
+description: "Harness v2 deterministic layer for evals: repeat breaker, shell rules, Prisma regeneration, finish gate (typecheck + lint), JEV-style judge gate."
+author: "local eval harness"
+provides_hooks:
+  - pre_tool_call
+  - post_tool_call
+  - pre_verify

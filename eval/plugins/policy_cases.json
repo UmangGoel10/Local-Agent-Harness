@@ -1,0 +1,245 @@
+{
+ "shell": [
+  {
+   "command": "npx vitest tests/a.test.ts",
+   "expect": [
+    "rewrite",
+    "npx vitest run tests/a.test.ts"
+   ]
+  },
+  {
+   "command": "cd app && npx vitest",
+   "expect": [
+    "rewrite",
+    "cd app && npx vitest run"
+   ]
+  },
+  {
+   "command": "npm test",
+   "expect": null
+  },
+  {
+   "command": "npx vitest run",
+   "expect": null
+  },
+  {
+   "command": "npx vitest --run tests",
+   "expect": null
+  },
+  {
+   "command": "npx prisma migrate dev --name add_booking",
+   "expect": [
+    "refuse"
+   ]
+  },
+  {
+   "command": "npx prisma studio",
+   "expect": [
+    "refuse"
+   ]
+  },
+  {
+   "command": "npx prisma db push",
+   "expect": null
+  },
+  {
+   "command": "npm run typecheck",
+   "expect": null
+  },
+  {
+   "command": "npm install @better-auth/nextjs",
+   "expect": [
+    "refuse"
+   ]
+  },
+  {
+   "command": "npm install better-auth",
+   "expect": [
+    "refuse"
+   ]
+  },
+  {
+   "command": "npm i -D zod",
+   "expect": [
+    "refuse"
+   ]
+  },
+  {
+   "command": "cd app && npm update",
+   "expect": [
+    "refuse"
+   ]
+  },
+  {
+   "command": "pnpm add zod",
+   "expect": [
+    "refuse"
+   ]
+  },
+  {
+   "command": "npm install",
+   "expect": null
+  },
+  {
+   "command": "npm ci",
+   "expect": null
+  },
+  {
+   "command": "npm install --legacy-peer-deps",
+   "expect": null
+  },
+  {
+   "command": "npm run typecheck",
+   "expect": null
+  },
+  {
+   "command": "npm init -y",
+   "expect": null
+  },
+  {
+   "command": "npm install && npm run build",
+   "expect": null
+  }
+ ],
+ "messages": {
+  "repeat": {
+   "tool": "edit",
+   "prior": "Could not find oldString in a.ts."
+  },
+  "finish_gate": {
+   "count": 2,
+   "errors": "a.ts:\n  line 1: TS2322 x"
+  },
+  "judge": {
+   "requirements": "- Make it fail closed",
+   "files_note": ""
+  },
+  "judge_files": {
+   "files": "middleware.ts, app/page.tsx"
+  },
+  "nudge": {},
+  "soft_deadline": {
+   "secs": 140
+  },
+  "soft_clean": {},
+  "soft_errors": {
+   "count": 1,
+   "errors": "a.ts:\n  line 3: TS2304 y"
+  },
+  "prisma_pending": {
+   "path": "prisma/schema.prisma",
+   "errors": "error: x"
+  },
+  "prisma_valid": {},
+  "prisma_removed": {
+   "path": "prisma/schema.prisma",
+   "names": "model Session, model User",
+   "errors": "error: Type \"User\" is neither a built-in type"
+  },
+  "prisma_field_removed": {
+   "path": "prisma/schema.prisma",
+   "fields": "Flight.durationMins",
+   "them": "it",
+   "files": "app/api/admin/flights/route.ts"
+  },
+  "import_fixed": {
+   "changes": "'../lib/prisma' -> '@/lib/prisma'"
+  },
+  "import_unresolved": {
+   "path": "app/api/bookings/route.ts",
+   "specs": "'@/lib/prisma'"
+  }
+ },
+ "prisma_pending": [
+  {
+   "out": "Error code: P1012\nerror: Type \"Booking\" is neither a built-in type, nor refers to another model, composite type, or enum.\n  -->  schema.prisma:23\nValidation Error Count: 1",
+   "expect": true
+  },
+  {
+   "out": "Error code: P1012\nerror: Error validating field `user` in model `Booking`: The relation field `user` on model `Booking` is missing an opposite relation field on the model `User`. Either run `prisma format` or add it manually.\n  -->  schema.prisma:161",
+   "expect": true
+  },
+  {
+   "out": "Error code: P1012\nerror: The model \"User\" cannot be defined because a model with that name already exists.\n  -->  schema.prisma:153",
+   "expect": false
+  },
+  {
+   "out": "Error code: P1012\nerror: The model \"User\" cannot be defined because a model with that name already exists.\n  -->  schema.prisma:153\nError code: P1012\nerror: Type \"Booking\" is neither a built-in type, nor refers to another model, composite type, or enum.\n  -->  schema.prisma:23\nValidation Error Count: 1",
+   "expect": false
+  },
+  {
+   "out": "",
+   "expect": false
+  }
+ ],
+ "prisma_removed": [
+  {
+   "before": "model User {\n  id String @id\n  sessions Session[]\n}\n\nmodel Session {\n  id String @id\n  userId String\n  user User @relation(fields: [userId], references: [id])\n}\n\nenum Role {\n  USER\n}\n",
+   "after": "model Booking {\n  id String @id\n  user User @relation(fields: [userId], references: [id])\n  userId String\n}\n",
+   "expect": [
+    "enum Role",
+    "model Session",
+    "model User"
+   ]
+  },
+  {
+   "before": "model User {\n  id String @id\n  sessions Session[]\n}\n\nmodel Session {\n  id String @id\n  userId String\n  user User @relation(fields: [userId], references: [id])\n}\n\nenum Role {\n  USER\n}\n",
+   "after": "model User {\n  id String @id\n  sessions Session[]\n  bookings Booking[]\n}\n\nmodel Session {\n  id String @id\n  userId String\n  user User @relation(fields: [userId], references: [id])\n}\n\nenum Role {\n  USER\n}\n",
+   "expect": []
+  },
+  {
+   "before": "model User {\n  id String @id\n  sessions Session[]\n}\n\nmodel Session {\n  id String @id\n  userId String\n  user User @relation(fields: [userId], references: [id])\n}\n\nenum Role {\n  USER\n}\n",
+   "after": "model User {\n  id String @id\n  sessions Session[]\n}\n\nmodel Session {\n  id String @id\n  userId String\n  user User @relation(fields: [userId], references: [id])\n}\n\nenum Role {\n  USER\n}\n\nmodel Booking {\n  id String @id\n}\n",
+   "expect": []
+  },
+  {
+   "before": "model User {\n  id String @id\n  sessions Session[]\n}\n\nmodel Session {\n  id String @id\n  userId String\n  user User @relation(fields: [userId], references: [id])\n}\n\nenum Role {\n  USER\n}\n",
+   "after": "model User {\n  id String @id\n  sessions Session[]\n}\n\nmodel Flight {\n  id String @id\n  userId String\n  user User @relation(fields: [userId], references: [id])\n}\n\nenum Role {\n  USER\n}\n",
+   "expect": [
+    "model Session"
+   ]
+  },
+  {
+   "before": "// model Old {\nmodel User {\n  id String @id\n  sessions Session[]\n}\n\nmodel Session {\n  id String @id\n  userId String\n  user User @relation(fields: [userId], references: [id])\n}\n\nenum Role {\n  USER\n}\n",
+   "after": "model User {\n  id String @id\n  sessions Session[]\n}\n\nmodel Session {\n  id String @id\n  userId String\n  user User @relation(fields: [userId], references: [id])\n}\n\nenum Role {\n  USER\n}\n",
+   "expect": []
+  },
+  {
+   "before": "",
+   "after": "model User {\n  id String @id\n  sessions Session[]\n}\n\nmodel Session {\n  id String @id\n  userId String\n  user User @relation(fields: [userId], references: [id])\n}\n\nenum Role {\n  USER\n}\n",
+   "expect": []
+  }
+ ],
+ "prisma_fields_removed": [
+  {
+   "before": "model Flight {\n  id String @id\n  basePrice Float\n  durationMins Int\n  bookings Booking[]\n  @@map(\"flight\")\n}\n\nmodel User {\n  id String @id\n}\n",
+   "after": "model Flight {\n  id String @id\n  capacity Int\n  durationMins Int\n  bookings Booking[]\n  @@map(\"flight\")\n}\n\nmodel User {\n  id String @id\n}\n",
+   "expect": [
+    "Flight.basePrice"
+   ]
+  },
+  {
+   "before": "model Flight {\n  id String @id\n  basePrice Float\n  durationMins Int\n  bookings Booking[]\n  @@map(\"flight\")\n}\n\nmodel User {\n  id String @id\n}\n",
+   "after": "model Flight {\n  id String @id\n  basePrice Float\n  durationMins Int\n  capacity Int\n  bookings Booking[]\n  @@map(\"flight\")\n}\n\nmodel User {\n  id String @id\n}\n",
+   "expect": []
+  },
+  {
+   "before": "model Flight {\n  id String @id\n  basePrice Float\n  durationMins Int\n  bookings Booking[]\n  @@map(\"flight\")\n}\n\nmodel User {\n  id String @id\n}\n",
+   "after": "model Flight {\n  id String @id\n  basePrice Float\n  durationMins Int\n  bookings Booking[]\n  @@map(\"flight\")\n}\n\n",
+   "expect": []
+  },
+  {
+   "before": "model Flight {\n  id String @id\n  basePrice Float\n  durationMins Int\n  bookings Booking[]\n  @@map(\"flight\")\n}\n\nmodel User {\n  id String @id\n}\n",
+   "after": "model Flight {\n  id String @id\n  bookings Booking[]\n  @@map(\"flight\")\n}\n\nmodel User {\n  id String @id\n}\n",
+   "expect": [
+    "Flight.basePrice",
+    "Flight.durationMins"
+   ]
+  },
+  {
+   "before": "model Flight {\n  id String @id\n  basePrice Float\n  durationMins Int\n  bookings Booking[]\n  @@map(\"flight\")\n}\n\nmodel User {\n  id String @id\n}\n",
+   "after": "model Flight {\n  id String @id\n  basePrice Decimal\n  durationMins Int\n  bookings Booking[]\n  @@map(\"flight\")\n}\n\nmodel User {\n  id String @id\n}\n",
+   "expect": []
+  }
+ ]
+}
